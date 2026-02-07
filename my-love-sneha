@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day – Sneha ❤️</title>
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:radial-gradient(circle,#2b0000,#000);
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  opacity:0;
+  transform:scale(1.05);
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.slide.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+.content{
+  max-width:85%;
+  padding:30px;
+  animation:fadeUp 2s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.ribbon{
+  position:absolute;
+  top:50%;
+  left:0;
+  width:100%;
+  height:14px;
+  background:linear-gradient(90deg,#ff2b5b,#ff8fa3);
+  animation:ribbonCut 2s ease forwards;
+}
+
+@keyframes ribbonCut{
+  0%{transform:scaleX(1);}
+  50%{transform:scaleX(1);}
+  100%{transform:scaleX(0);}
+}
+
+h1{
+  color:#ff4d6d;
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+p{
+  font-size:22px;
+  line-height:1.6;
+  color:#ffd6e0;
+}
+
+.heart{
+  font-size:50px;
+  margin-top:20px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+</style>
+</head>
+<body>
+
+<script>
+const shayari = [
+"Kuch rishte shabd se nahi, khamoshi se dil tak pahunch jaate hain… Sneha, tum wahi khamoshi ho.",
+"Tumhara naam lene se hi sukoon aa jaata hai.",
+"Main tumse roz baat na bhi karun, phir bhi har soch tum par ruk jaati hai.",
+"Tum saamne ho to waqt ruk jaata hai.",
+"Sneha, tum meri zindagi ka wo hissa ho jiska hona hi kaafi hai.",
+
+"Tumhara hona kisi dua se kam nahi.",
+"Tumhari ek muskaan meri saari thakaan mita deti hai.",
+"Main tumhe paane ki zid nahi karta, bas tumhara saath chahta hoon.",
+"Tum meri aadat nahi, meri zarurat ho.",
+"Sneha, tum meri har kahani ka sabse khoobsurat sach ho.",
+
+"Tumhe sochna bhi ek sukoon hai.",
+"Tumhari awaaz mere liye therapy hai.",
+"Tum saath ho to darr bhi khoobsurat lagta hai.",
+"Main tumhara naam apni duaon me rakhta hoon.",
+"Tum meri zindagi ka wo rang ho jo kabhi feeka nahi padta.",
+
+"Tumhara intezaar bhi pyaar lagta hai.",
+"Tumhari aankhon me meri duniya dikhti hai.",
+"Sneha, tum ho to sab kuch perfect lagta hai.",
+"Tum meri subah ho aur meri raat bhi.",
+"Tumhare saath har pal ek yaad ban jaata hai.",
+
+"Tum meri zindagi ka sabse khoobsurat coincidence ho.",
+"Tumhara naam dil pe likha hai.",
+"Main tumhe khona afford nahi kar sakta.",
+"Tum meri kahani ka happy ending ho.",
+"Sneha, tum meri rooh tak bas chuki ho.",
+
+"Tumhare bina sab kuch adhoora lagta hai.",
+"Tum meri zindagi ka sabse pyaara sach ho.",
+"Tumhe dekh ke yakeen hota hai pyaar real hota hai.",
+"Tum meri har dua ka jawaab ho.",
+"Sneha, tum meri har jeet ki wajah ho.",
+
+"Main tumhare saath budha hona chahta hoon.",
+"Tumhara haath pakad ke zindagi chalni hai.",
+"Tum meri zindagi ka final decision ho.",
+"Sneha, tum meri future ho.",
+"Tum meri har subah ki wajah ho.",
+
+"Main tumhare saath har problem face karna chahta hoon.",
+"Tum meri zindagi ka forever ho.",
+"Tum meri duniya ho.",
+"Sneha, tum meri mohabbat ho.",
+"Is Rose Day par ek sawaal hai… Sneha, kya tum meri zindagi banogi? 💍🌹"
+];
+
+let index = 0;
+let slides = [];
+
+shayari.forEach((text,i)=>{
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  slide.innerHTML = `
+    <div class="ribbon"></div>
+    <div class="content">
+      ${i===0 ? "<h1>🌹 Happy Rose Day Sneha 🌹</h1>" : ""}
+      <p>${text}</p>
+      <div class="heart">❤️</div>
+    </div>
+  `;
+  document.body.appendChild(slide);
+  slides.push(slide);
+});
+
+slides[0].classList.add("active");
+
+function nextSlide(){
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}
+
+setInterval(nextSlide, 4500);
+document.body.addEventListener("click", nextSlide);
+</script>
+
+</body>
+</html>
